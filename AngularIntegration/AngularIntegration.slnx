@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../EmployeeMicroservice.Business/EmployeeMicroservice.Business.csproj" />
+  <Project Path="../EmployeeMicroservice.DataAccess/EmployeeMicroservice.DataAccess.csproj" />
+  <Project Path="AngularIntegration.csproj" />
+</Solution>
