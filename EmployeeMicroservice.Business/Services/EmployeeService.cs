@@ -1,9 +1,7 @@
 ﻿using AngularIntegration.Models;
 using EmployeeMicroservice.Business.Interfaces;
 using EmployeeMicroservice.DataAccess.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using EmployeeMicroservice.DataAccess.Models;
 
 namespace EmployeeMicroservice.Business.Services
 {
@@ -38,6 +36,11 @@ namespace EmployeeMicroservice.Business.Services
         public async Task<bool> DeleteEmployeeService(int id)
         {
             return await _employeeRepository.DeleteEmployeeAsync(id);
+        }
+
+        public async Task<bool> UpdateEmployeePatchService(int id, UpdateEmployeePatchDTO employee)
+        {
+            return await _employeeRepository.UpdateEmployeePatchAsync(id, employee);
         }
     }
 }

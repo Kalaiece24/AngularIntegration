@@ -1,5 +1,6 @@
 ﻿using AngularIntegration.Models;
 using EmployeeMicroservice.Business.Interfaces;
+using EmployeeMicroservice.DataAccess.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AngularIntegration.Controllers
@@ -23,7 +24,7 @@ namespace AngularIntegration.Controllers
             return Ok(result.Id);
         }
 
-        // GET: api/Employee
+
         [HttpGet]
         public async Task<IActionResult> GetAllEmployees()
         {
@@ -32,7 +33,7 @@ namespace AngularIntegration.Controllers
             return Ok(employees);
         }
 
-        // GET: api/Employee/1
+
         [HttpGet("{id}")]
         public async Task<IActionResult> GetEmployeeById(int id)
         {
@@ -46,7 +47,6 @@ namespace AngularIntegration.Controllers
             return Ok(employee);
         }
 
-        // PUT: api/Employee/1
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateEmployee(Employee employee)
         {
@@ -67,7 +67,6 @@ namespace AngularIntegration.Controllers
             }
         }
 
-        // DELETE: api/Employee/1
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteEmployee(int id)
         {
@@ -79,6 +78,19 @@ namespace AngularIntegration.Controllers
             }
 
             return NoContent();
+        }
+
+        [HttpPatch("{id}")]
+        public async Task<IActionResult> UpdateEmployeePatch(int id, UpdateEmployeePatchDTO employee)
+        {
+            var result = await _employeeService.UpdateEmployeePatchService(id, employee);
+
+            if (!result)
+            {
+                return NotFound($"Employee with ID {id} not found.");
+            }
+
+            return Ok("Employee updated successfully.");
         }
     }
 }

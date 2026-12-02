@@ -1,10 +1,9 @@
 ﻿using AngularIntegration.Data;
 using AngularIntegration.Models;
 using EmployeeMicroservice.DataAccess.Interfaces;
+using EmployeeMicroservice.DataAccess.Models;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
+
 
 namespace EmployeeMicroservice.DataAccess.Repositories
 {
@@ -66,6 +65,39 @@ namespace EmployeeMicroservice.DataAccess.Repositories
                 return false;
 
             _context.employees.Remove(employee);
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+        public async Task<bool> UpdateEmployeePatchAsync(int id,UpdateEmployeePatchDTO employee)
+        {
+            var existingEmployee = await _context.employees.FindAsync(id);
+
+            if (existingEmployee == null)
+            {
+                return false;
+            }
+
+            if (employee.EmpName != null)
+            {
+                existingEmployee.EmpName = employee.EmpName;
+            }
+
+            if (employee.Department != null)
+            {
+                existingEmployee.Department = employee.Department;
+            }
+
+            if (employee.Salary.HasValue)
+            {
+                existingEmployee.Salary = employee.Salary.Value;
+            }
+
+            if (employee.IsActive.HasValue)
+            {
+                existingEmployee.IsActive = employee.IsActive.Value;
+            }
+
             await _context.SaveChangesAsync();
 
             return true;
