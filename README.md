@@ -30,6 +30,7 @@ The solution contains three projects:
 ## Features
 
 - Employee CRUD Operations
+- Partial Employee Update using PATCH API
 - Entity Framework Core Integration
 - Repository and Service Layer Architecture
 - Dependency Injection
@@ -38,12 +39,14 @@ The solution contains three projects:
 - SQL Server Database Integration
 - RESTful API Development
 
+
 ## API Operations
 
 - GET – Retrieve employees
 - GET by ID – Retrieve an employee by ID
 - POST – Create a new employee
 - PUT – Update employee details
+- PATCH - Partially update an existing employee
 - DELETE – Delete an employee
 
 ## Future Enhancements
